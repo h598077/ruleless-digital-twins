@@ -13,6 +13,8 @@ namespace TestProject.Mocks.ServiceMocks
             { "int", new IntValueHandlerMock() }
         };
 
+        public string EnvironmentId => throw new NotImplementedException();
+
         public IActuator GetActuatorImplementation(string actuatorName)
         {
             throw new NotImplementedException();

@@ -5,6 +5,7 @@ using Logic.TTComponentInterfaces;
 
 namespace SmartNode.Factories {
     public class TamSchtFactory : AbstractFactory, IFactory {
+        public string EnvironmentId => "tam_scht";
         public TamSchtFactory(IServiceProvider serviceProvider) : base(serviceProvider) { }
 
         protected override IDictionary<string, IActuator> MakeActuatorMap(IServiceProvider serviceProvider) {

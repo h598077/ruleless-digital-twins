@@ -11,6 +11,8 @@ namespace SmartNode.Factories {
     public class RoomM370Factory : AbstractFactory, IFactory {
         private static DummyRoomM370? _dummyRoomM370;
 
+        public string EnvironmentId => "roomM370";
+
         public RoomM370Factory(IServiceProvider serviceProvider) : this(Wrapper(serviceProvider)) { }
 
         private RoomM370Factory(Wrapped w) : base(w.ServiceProvider) { }

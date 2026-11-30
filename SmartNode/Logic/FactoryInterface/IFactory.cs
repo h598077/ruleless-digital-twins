@@ -5,6 +5,8 @@ namespace Logic.FactoryInterface
 {
     public interface IFactory
     {
+        string EnvironmentId { get; }
+        
         public ISensor GetSensorImplementation(string sensorName, string procedureName);
 
         public IActuator GetActuatorImplementation(string actuatorName);

@@ -5,5 +5,13 @@
         public required string DatabaseName { get; set; }
 
         public required string CollectionName { get; set; }
+
+         public RabbitMqSettings RabbitMQ { get; set; } = new RabbitMqSettings();
+
+
+          public class RabbitMqSettings
+    {
+        public string HostName { get; set; } = "localhost";
+    }
     }
 }

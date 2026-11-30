@@ -252,6 +252,9 @@ namespace TestProject {
                 { "http://www.w3.org/2001/XMLSchema#int", new IntValueHandler() }, // TODO: Find out who is still using this.
                 { "http://www.w3.org/2001/XMLSchema#integer", new IntValueHandler() }
             };
+
+            public string EnvironmentId => throw new NotImplementedException();
+
             public IActuator GetActuatorImplementation(string actuatorName) {
                 if ("http://www.semanticweb.org/vs/ontologies/2025/12/incubator#HeaterActuator".Equals(actuatorName)) {
                     return new AMQHeater();

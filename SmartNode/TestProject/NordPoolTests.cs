@@ -19,6 +19,9 @@ namespace TestProject
             { "http://www.w3.org/2001/XMLSchema#boolean", new BooleanValueHandler() },
             { "http://www.w3.org/2001/XMLSchema#int", new IntValueHandler() }
         };
+
+        public string EnvironmentId => throw new NotImplementedException();
+
         public IActuator GetActuatorImplementation(string actuatorName)
         {
             throw new NotImplementedException();

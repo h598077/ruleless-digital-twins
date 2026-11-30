@@ -11,7 +11,7 @@
             "preLaunchTask": "dotnet: build",
             "program": "${workspaceFolder}/SmartNode/SmartNode/bin/Debug/net8.0/SmartNode.dll",
             "args": ["--appsettings", "appsettings-incubator.json"],
-            "env": {"AU_INCUBATOR_RABBITMQ_HOST_NAME" : "172.20.0.3"},
+            "env": {"AU_INCUBATOR_RABBITMQ_HOST_NAME" : "172.22.0.2"},
             "cwd": "${workspaceFolder}/SmartNode/SmartNode",
             "stopAtEntry": false,
             "console": "internalConsole"
@@ -23,7 +23,7 @@
             "preLaunchTask": "dotnet: build",
             "program": "${workspaceFolder}/SmartNode/SmartNode/bin/Debug/net8.0/SmartNode.dll",
             "args": ["--appsettings", "appsettings-ruleless-reactive-3-ahead-30-cycles-fuzziness-1.json"],
-            "env": {"AU_INCUBATOR_RABBITMQ_HOST_NAME" : "172.20.0.3"},
+            "env": {"AU_INCUBATOR_RABBITMQ_HOST_NAME" : "172.22.0.2"},
             "cwd": "${workspaceFolder}/SmartNode/SmartNode",
             "stopAtEntry": false,
             "console": "internalConsole"
