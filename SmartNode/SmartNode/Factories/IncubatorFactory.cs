@@ -4,6 +4,10 @@ using Implementations.SimulatedTwinningTargets;
 using Logic.FactoryInterface;
 using Logic.TTComponentInterfaces;
 using Logic.Models.DatabaseModels;
+using InfluxDB.Client;
+using InfluxDB.Client.Api.Domain;
+using InfluxDB.Client.Writes;
+
 
 namespace SmartNode.Factories {
     public class IncubatorFactory : AbstractFactory, IFactory {
@@ -74,10 +78,63 @@ namespace SmartNode.Factories {
                 var hostName = config.RabbitMQ.HostName ?? "localhost";
             // var hostName = Environment.GetEnvironmentVariable(HostNameEnvironmentVariableName) ?? "localhost";
             _incubatorAdapter = new IncubatorAdapter(hostName, new CancellationToken());
-            Task t = Task.Run(async () => {
-                await _incubatorAdapter.Connect();
-                await _incubatorAdapter.Setup();
+            Task t = Task.Run(async () =>
+    {
+        await _incubatorAdapter.Connect();
+        await _incubatorAdapter.Setup();
+
+        // Influx config from DatabaseSettings
+        var influxCfg = config.InfluxDB;
+        if (!string.IsNullOrWhiteSpace(influxCfg.Url) &&
+            !string.IsNullOrWhiteSpace(influxCfg.Token) &&
+            !string.IsNullOrWhiteSpace(influxCfg.Bucket) &&
+            !string.IsNullOrWhiteSpace(influxCfg.Org))
+        {
+            // Local client
+            var influxClient = InfluxDBClientFactory.Create(
+                influxCfg.Url,
+                influxCfg.Token.ToCharArray());
+
+            _ = Task.Run(async () =>
+            {
+                var writeApi = influxClient.GetWriteApiAsync();
+
+                while (true)
+                {
+                    IncubatorFields? data;
+                    Monitor.Enter(_incubatorAdapter);
+                    data = _incubatorAdapter.Data;
+                    Monitor.Exit(_incubatorAdapter);
+
+                    if (data != null)
+                    {
+                        var avgtemp = data.average_temperature;
+                        var t1 = data.t1;
+                        var t2 = data.t2;
+                        var fanOn = data.fan_on;
+                        var heaterOn = data.heater_on;
+                        
+
+                        var point = PointData
+                            .Measurement("adapter")
+                            .Field("avgtemp", avgtemp)
+                            .Field("t1", t1)
+                            .Field("t2", t2)
+                            .Field("fanOn", fanOn)
+                            .Field("heaterOn", heaterOn)
+                            .Timestamp(DateTime.UtcNow, WritePrecision.Ns);
+
+                        await writeApi.WritePointAsync(
+                            point,
+                            influxCfg.Bucket,
+                            influxCfg.Org);
+                    }
+
+                    await Task.Delay(TimeSpan.FromSeconds(5));
+                }
             });
+        }
+    });
             t.Wait();
         }
     }
